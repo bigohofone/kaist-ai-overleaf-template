@@ -8,6 +8,7 @@
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{kaist-ai}
+\RequirePackage{fix-cm} % Scalable Computer Modern math fonts (avoids size substitution warnings)
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions
 \LoadClass{article}
