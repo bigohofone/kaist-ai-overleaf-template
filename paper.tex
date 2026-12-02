@@ -1,6 +1,43 @@
 \documentclass{kaist-ai}
 
+% ---- Portable preamble: copy this block when migrating to a conference template ----
+% Math
+\usepackage{amsmath}                        % align, cases, \text, etc.
+\usepackage{amssymb}                        % \mathbb, extra symbols
+\usepackage{amsthm}                         % \newtheorem, proof environment
+\usepackage{mathtools}                      % amsmath extensions (\coloneqq, \DeclarePairedDelimiter)
+\usepackage{bm}                             % Bold math symbols (\bm{\theta})
+\usepackage{nicefrac}                       % Inline fractions (\nicefrac{1}{2})
+
+% Colors and figures
+\usepackage[table]{xcolor}                  % Colors, \rowcolor/\cellcolor in tables
+\usepackage{graphicx}                       % \includegraphics
+\usepackage{subcaption}                     % Sub-figures/tables (subfigure environment)
+\usepackage{wrapfig}                        % Figures wrapped by text
+\usepackage{float}                          % [H] placement option
+\usepackage{adjustbox}                      % Resize wide tables/figures to fit
+
+% Tables
+\usepackage{booktabs}                       % \toprule, \midrule, \bottomrule
+\usepackage{tabularx}                       % Tables with auto-width X columns
+\usepackage{multirow}                       % Cells spanning multiple rows
+\usepackage{makecell}                       % Line breaks inside cells (\makecell)
+
+% Algorithms, code, boxes, lists
+\usepackage{algorithm}                      % Floating algorithm environment
+\usepackage{algpseudocode}                  % Pseudocode (\State, \For, \If)
+\usepackage{listings}                       % Code listings
+\lstset{basicstyle=\ttfamily\small, breaklines=true} % Monospaced code, wrap long lines
+\usepackage{tcolorbox}                      % Colored boxes (e.g., LLM prompts)
+\usepackage{pifont}                         % Dingbats (\ding{51} check, \ding{55} cross)
+\usepackage{enumitem}                       % Custom list labels and spacing
+
+% Links (hyperref and cleveref must come last)
+\usepackage{hyperref}                       % Clickable links
+\usepackage{cleveref}                       % Smart references (\cref -> "Figure 1")
+
 \input{macro}
+% ---- End of portable preamble ----
 
 \title{Paper Title}
 

@@ -12,61 +12,31 @@
 \ProcessOptions
 \LoadClass{article}
 
-% Fonts and language
+% Theme-only packages. Content packages live in paper.tex so they can be
+% copied to conference templates, which load their own fonts, layout and natbib.
 \RequirePackage[T1]{fontenc}                    % 8-bit font encoding (hyphenation, copy-paste)
 \RequirePackage[english]{babel}                 % English hyphenation rules
-\RequirePackage{kotex}                          % Korean (Hangul) support
 \RequirePackage{XCharter}                       % Main text font (Charter)
 \RequirePackage[scaled=1.1]{zlmtt}              % Typewriter font sized to match Charter
 \RequirePackage[tracking=smallcaps,patch=none]{microtype} % Finer spacing and justification
-
-% Math
-\RequirePackage{amsmath}                        % align, cases, \text, etc.
-\RequirePackage{amssymb}                        % \mathbb, extra symbols
-\RequirePackage{amsthm}                         % \newtheorem, proof environment
-\RequirePackage{mathtools}                      % amsmath extensions (\coloneqq, \DeclarePairedDelimiter)
-\RequirePackage{bm}                             % Bold math symbols (\bm{\theta})
-\RequirePackage{nicefrac}                       % Inline fractions (\nicefrac{1}{2})
-
-% Colors and figures
-\RequirePackage[table]{xcolor}                  % Colors, \rowcolor/\cellcolor in tables
-\RequirePackage{graphicx}                       % \includegraphics
-\RequirePackage{caption}                        % Caption styling
-\RequirePackage{subcaption}                     % Sub-figures/tables (subfigure environment)
-\RequirePackage{wrapfig}                        % Figures wrapped by text
-\RequirePackage{float}                          % [H] placement option
-\RequirePackage{adjustbox}                      % Resize wide tables/figures to fit
-
-% Tables
-\RequirePackage{booktabs}                       % \toprule, \midrule, \bottomrule
-\RequirePackage{tabularx}                       % Tables with auto-width X columns
-\RequirePackage{multirow}                       % Cells spanning multiple rows
-\RequirePackage{makecell}                       % Line breaks inside cells (\makecell)
-
-% Algorithms, code, boxes
-\RequirePackage{algorithm}                      % Floating algorithm environment
-\RequirePackage{algpseudocode}                  % Pseudocode (\State, \For, \If)
-\RequirePackage{listings}                       % Code listings
-\RequirePackage{tcolorbox}                      % Colored boxes (e.g., LLM prompts)
-\RequirePackage{pifont}                         % Dingbats (\ding{51} check, \ding{55} cross)
-
-% Layout
+\RequirePackage[table]{xcolor}                  % Theme colors (same options as paper.tex to avoid a clash)
+\RequirePackage{graphicx}                       % Logo in the header
 \RequirePackage[left=2.2cm, right=2.2cm, top=3cm, bottom=3cm,
   headheight=40pt, headsep=20pt, a4paper]{geometry} % Page size and margins
 \RequirePackage{enumitem}                       % List spacing
 \RequirePackage{fancyhdr}                       % Headers and footers
 \RequirePackage[explicit]{titlesec}             % Section heading styles
+\RequirePackage{caption}                        % Caption styling
 \RequirePackage{authblk}                        % Authors and affiliations
-
-% Citations and links (hyperref and cleveref must come last)
 \RequirePackage[authoryear, round]{natbib}      % Author-year citations (\citet, \citep)
-\RequirePackage{hyperref}                       % Clickable links
-\RequirePackage{cleveref}                       % Smart references (\cref -> "Figure 1")
 
 \definecolor{kaistblue}{HTML}{004191}
-\hypersetup{colorlinks=true, allcolors=kaistblue}
+% hyperref is loaded in paper.tex; fall back to plain text if it is removed.
+\PassOptionsToPackage{colorlinks=true, allcolors=kaistblue}{hyperref}
+\AtBeginDocument{\providecommand{\href}[2]{#2}}
 
-\setlength{\parskip}{0.5\baselineskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
 \setlist[itemize]{noitemsep}
 \setlist[enumerate]{noitemsep}
 
@@ -89,7 +59,8 @@
 \fancypagestyle{firststyle}{%
   \fancyhf{}%
   \fancyhead[L]{\includegraphics[width=90pt]{assets/logo}}%
-  \fancyhead[R]{\href{\the\paperurl}{\color{kaistblue}\fontsize{8}{10}\selectfont\itshape\the\paperurl}}%
+  \fancyhead[R]{\if\relax\the\paperurl\relax\else
+    \href{\the\paperurl}{\color{kaistblue}\fontsize{8}{10}\selectfont\itshape\the\paperurl}\fi}%
   \fancyfoot[L]{\footerfont\itshape\the\correspondingauthor}%
   \fancyfoot[R]{\footerfont\bfseries\the\reportnumber}%
   \renewcommand{\headrulewidth}{1pt}%
@@ -107,7 +78,7 @@
 %% Title and abstract
 \renewcommand{\maketitle}{%
   \thispagestyle{firststyle}%
-  \vspace*{5pt}%
+  \global\@topnum\z@ % keep floats from going above the title (as in article.cls)
   {\raggedright\color{kaistblue}\bfseries\fontsize{19}{23}\selectfont\@title\par}%
   \vskip11pt
   {\raggedright\@author\par}%
